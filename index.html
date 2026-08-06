@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Mood Badge</title>
+
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background-color: #f3f4f6;
+        transition: background-color 0.3s ease;
+      }
+
+      .card {
+        background: #ffffff;
+        width: min(90%, 430px);
+        padding: 28px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      input {
+        width: 79%;
+        padding: 12px;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        font-size: 1rem;
+        margin: 0;
+      }
+
+      .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 12px 0;
+      }
+
+      button {
+        border: none;
+        padding: 10px 14px;
+        border-radius: 999px;
+        font-size: 1rem;
+        cursor: pointer;
+        background: #e5e7eb;
+      }
+
+      button:hover {
+        transform: scale(1.05);
+      }
+
+      #emoji {
+        font-size: 3rem;
+        margin: 10px 0;
+      }
+
+      .small {
+        color: #6b7280;
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <h1>My Mood Badge</h1>
+
+      <input id="name-input" type="text" placeholder="Type your name" />
+
+      <div class="buttons">
+        <button id="happy-btn" >😄 Happy</button>
+        <button id="cool-btn">😎 Cool</button>
+        <button id="sleepy-btn">😴 Sleepy</button>
+      </div>
+
+      <h2 id="message">Hello, friend!</h2>
+
+      <p id="emoji">🙂</p>
+
+      <p class="small">Clicks: <span id="count">0</span></p>
+    </div>
+    <script>
+        const nameInput = document.querySelector("#name-input");
+        const message = document.querySelector("#message");
+
+        let username = "friend";
+        let clickCount = 0;
+
+        function changeName(){
+            username = nameInput.value.trim() || "friend";
+            message.textContent = "Hello " + username + "!";
+        }
+        const btn1 = document.querySelector("#happy-btn");
+        const btn2 = document.querySelector("#cool-btn");
+        const btn3 = document.querySelector("#sleepy-btn");
+
+        const emoji = document.querySelector("#emoji");
+        
+        function modeChange(mood){
+            if(mood === "happy"){
+                message.textContent = "Hello " + username + "!. You are looking happy today!";
+                document.body.style.backgroundColor = "#fef3c7";
+                emoji.textContent = "😄";
+            } else if(mood === "cool"){
+                message.textContent = "Hello " + username + "!. You are looking cool today!";
+                document.body.style.backgroundColor = "#dbeafe";
+                emoji.textContent = "😎";
+            } else if(mood === "sleepy"){
+                message.textContent = "Hello " + username + "!. You are looking sleepy today!";
+                document.body.style.backgroundColor = "#e0e7ff";
+                emoji.textContent = "😴";
+            }
+        }
+
+        function handleHappyClick(){
+            modeChange("happy");
+        }
+        const countDisplay = document.querySelector("#count");
+
+        function addClick(){
+          clickCount +=1;
+          countDisplay.textContent = clickCount;
+        }
+
+        nameInput.addEventListener("input",changeName);
+        btn1.addEventListener("click", handleHappyClick);
+        btn2.addEventListener("click", () => modeChange("cool"));
+        btn3.addEventListener("click", () => modeChange("sleepy"));
+        emoji.addEventListener("click",addClick)
+
+    </script>
+  </body>
+</html>
